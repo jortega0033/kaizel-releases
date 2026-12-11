@@ -8,7 +8,7 @@ keyboard and mouse input.
 https://github.com/jortega0033/kaizel-releases/releases/latest/download/KaizelSetup.exe
 
 Read the install steps and the anti-cheat warning on the website first:
-https://kaizel-win.web.app/#install
+https://kaizel.web.app/#install
 
 The installer is not code-signed yet, so Windows SmartScreen may warn you.
 Each release lists the file's SHA-256 so you can check it with
