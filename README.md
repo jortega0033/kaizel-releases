@@ -67,10 +67,10 @@ always points to the newest release.
 
 | | |
 |---|---|
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Works on | 64-bit Windows 10 and 11 |
-| Size | 3.6 MB |
-| SHA-256 | `45d69b972950949e583f4d8e2ade679ed5210b5baf8284bc40d6f6272f50725c` |
+| Size | 3.7 MB |
+| SHA-256 | `88262786c31bf9355749e49f2219048987f34d8d097dca1ab5495e25e156e0d1` |
 
 The installer isn't code-signed yet, so Windows SmartScreen may warn you.
 Choose **More info**, then **Run anyway**. To check the file first, run this in
@@ -204,9 +204,9 @@ what you allow.
 |---|---|
 | **The panic key: Ctrl+Alt+Esc** | Switches the agent off from anywhere, in every running copy of Kaizel, and lets go of any held keys. Turn it back on from the tray icon when you're ready. `kaizel.exe --disarm` does the same from a script or shortcut; there is deliberately no command to turn it back on. |
 | **Pauses when you move** | Touch the keyboard or mouse and it stops, then waits for 1.5 seconds of stillness. It checks between keystrokes. |
-| **Asks before it can't undo** | Send, Pay, Buy, Delete, Submit, and Enter in a chat box all need your OK in a dialog the AI can't click. |
-| **Allow-list** | Only windows you allow. Notepad, Calculator and Paint to start; add more from **Edit allow-list** in the tray. |
-| **Deny-list** | Password managers, banking, admin prompts, anti-cheat and exam software are always refused. |
+| **Asks before it can't undo** | Send, Pay, Buy, Delete, Submit, Enter in a chat box and send shortcuts (Ctrl+Enter, Alt+S) all need your OK in a dialog the AI can't click. Cancel is the default. |
+| **Allow-list** | Only windows you allow, for typing, clicking and reading. Notepad, Calculator and Paint to start; add more from **Edit allow-list** in the tray. Clicks must land inside an allowed window. |
+| **Deny-list** | Password managers, banking, admin windows, anti-cheat and exam software are always refused. |
 | **Private windows stay black** | Deny-listed windows are blacked out in every screenshot. One switch blacks out everything not allowed, too. |
 | **Dry run** | Every check runs, nothing is sent, and the AI hears what it would have done. Rehearse a prompt safely. |
 | **Visible while working** | A frame and banner show on screen while it types or clicks. Stuck keys are released automatically. |
@@ -219,12 +219,15 @@ at once.
 ### What it never touches
 
 Some programs are refused no matter what your allow-list says: **password
-managers, banking apps, Windows admin prompts, anti-cheat software and exam
-software**. Those windows are also blacked out in every screenshot the AI
+managers, banking apps, Windows admin prompts, any program running as
+administrator, anti-cheat software and exam software**. Those windows are also blacked out in every screenshot the AI
 receives.
 
 Kaizel's own confirmation box is on that list too, so the AI can never click
 "OK" for you.
+
+Kaizel also refuses editor windows that show its settings files, and if the
+allow-list file gains new entries, Kaizel asks you before it uses them.
 
 The AI also can't turn the safety checks off. Pausing on touch, confirmations
 and the allow-list are changed from the tray icon or the settings you give the
@@ -280,11 +283,11 @@ also writes a ready-to-paste snippet to `C:\Program Files\Kaizel\mcp-config.json
 
 Open **Edit allow-list** from the tray icon, or set it in the server's
 environment. An entry matches a window title, or an exact program name ending
-in `.exe`.
+in `.exe`. Browsers match by program name only.
 
 ```json
 "env": {
-  "KAIZEL_ALLOWLIST": "notepad,calculator,chrome.exe",
+  "KAIZEL_ALLOWLIST": "notepad,calculator,paint",
   "KAIZEL_LOG": "C:\\Users\\you\\kaizel.log"
 }
 ```
@@ -315,8 +318,8 @@ whether the window is allowed, and whether the action needs your OK.
 | `screenshot` | The desktop or one window, sized for the model, with the mapping back to screen pixels. |
 | `zoom` | A region at full detail, for small text. |
 | `find_elements` | Controls from the accessibility tree: name, type, centre, bounds. |
-| `cursor_position` | Where the cursor is and what's under it. |
-| `list_windows` | Titles of every visible window. |
+| `cursor_position` | Where the cursor is and what's under it (allowed windows only). |
+| `list_windows` | Titles of the windows it may use; others are only counted. |
 
 **Click and type**
 
@@ -343,7 +346,7 @@ whether the window is allowed, and whether the action needs your OK.
 
 | Tool | What it does |
 |---|---|
-| `read_clipboard`, `set_clipboard` | Copy text out, paste text in. |
+| `read_clipboard`, `set_clipboard` | Copy text out, paste text in. Only reads text copied from an allowed window. |
 | `batch` | Several actions in one call, stopping at the first failure. |
 | `release_all_keys` | Let go of every key and modifier. |
 
@@ -456,6 +459,11 @@ with your Windows version, your AI app and what you asked it to do.
 
 Full notes and checksums are on the [releases page](https://github.com/jortega0033/kaizel-releases/releases).
 
+- **0.1.3:** safety release. New allow-list entries need your OK, clicks
+  must land in an allowed window, admin windows are refused, send shortcuts
+  ask first and the confirmation box defaults to Cancel, and reading tools and
+  the clipboard follow the allow-list. New installs no longer allow Chrome,
+  and reinstalling keeps your Claude Desktop settings.
 - **0.1.2:** one off switch for every running copy of Kaizel. Ctrl+Alt+Esc and
   the tray switch stop them all, only one tray icon shows, and
   `kaizel.exe --disarm` was added. The installer's last page can open the
