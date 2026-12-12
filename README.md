@@ -483,6 +483,6 @@ computer can make mistakes, including sending, buying or deleting things, and
 you are responsible for what you let it do. Use it at your own risk.
 
 Kaizel is an independent project, not affiliated with or endorsed by
-Anthropic, OpenAI or Gravity. Claude, Claude Code and Claude Desktop are
-trademarks of Anthropic. ChatGPT and Codex are trademarks of OpenAI. Ragnarok
-Online is a trademark of Gravity Co., Ltd. Windows is a trademark of Microsoft.
+Anthropic or OpenAI. Claude, Claude Code and Claude Desktop are trademarks of
+Anthropic. ChatGPT and Codex are trademarks of OpenAI. Windows is a trademark
+of Microsoft.
