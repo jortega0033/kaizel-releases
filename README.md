@@ -67,10 +67,10 @@ always points to the newest release.
 
 | | |
 |---|---|
-| Version | 0.1.4 |
+| Version | 0.1.5 |
 | Works on | 64-bit Windows 10 and 11 |
 | Size | 3.7 MB |
-| SHA-256 | `c8b52b5b4bc0264b1e36816b13114337c2155496297e5b736b69349915214c6b` |
+| SHA-256 | `d5d649f45bbba43946c133c87df68452e8468fc6e4bed4a8c744f4976f24c50c` |
 
 The installer isn't code-signed yet, so Windows SmartScreen may warn you.
 Choose **More info**, then **Run anyway**. To check the file first, run this in
@@ -475,6 +475,8 @@ with your Windows version, your AI app and what you asked it to do.
 
 Full notes and checksums are on the [releases page](https://github.com/jortega0033/kaizel-releases/releases).
 
+- **0.1.5:** Setup offers to restart Windows after a first driver install
+  (0.1.4 checked the driver too late to ask).
 - **0.1.4:** Setup checks that the keyboard and mouse driver really
   installed, and Kaizel says plainly when the driver is missing or needs a
   restart (tray, AI messages, and `kaizel.exe --driver-status`).
